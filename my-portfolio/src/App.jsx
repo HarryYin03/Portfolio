@@ -143,7 +143,7 @@ function Hero() {
       <div className="hero-content">
         <div ref={badgeRef} className="hero-badge">
           <span className="badge-dot" />
-          Available for freelance work
+          Open to work — freelance, contract &amp; full-time
         </div>
         <h1 ref={headRef}>
           <span className="line">I design &amp; build</span>
