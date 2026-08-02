@@ -24,8 +24,16 @@ const PROJECTS = [
     title: "Money Map Lite",
     description: "Calm savings tracker Android app — private, on-device storage, zero accounts, zero stress.",
     tags: ["Android", "Finance", "Mobile"],
-    live: "https://play.google.com/store/apps/details?id=com.moneymap.lite&_gl=1*1qh0ppa*_up*MQ..*_ga*NTU1MDkxMDM0LjE3NzY3MTM3Nzk.*_ga_6VGGZHMLM2*czE3NzY3MTM3NzkkbzEkZzAkdDE3NzY3MTM3NzkkajYwJGwwJGgw&hl=en_GB",
+    live: "https://www.tech-creative.co.uk/money-map-lite",
     image: "./images/project5.png",
+  },
+  {
+    title: "Chefz Hub",
+    description: "Click & collect platform connecting independent kitchens to one shared collection point — browse, order ahead, and skip the queue.",
+    tags: ["React", "Web App", "Food"],
+    live: "https://chefz-sandy.vercel.app/",
+    code: "https://github.com/HarryYin03/chefz",
+    image: "./images/project7.png",
   },
   {
     title: "Movie Card",
@@ -108,7 +116,7 @@ function Navbar() {
   return (
     <header ref={ref} className="nav">
       <a href="#top" className="nav-brand">
-        THY<span>.</span>
+        TYH<span>.</span>
       </a>
       <nav className="links">
         <a href="#projects">Work</a>
@@ -181,15 +189,18 @@ function Stats() {
         trigger: el,
         start: "top 85%",
         once: true,
-        onEnter: () => gsap.fromTo({ val: 0 }, { val: target, duration: 1.6, ease: "power2.out",
+        onEnter: () => gsap.fromTo({ val: 0 }, {
+          val: target, duration: 1.6, ease: "power2.out",
           onUpdate() { el.textContent = Math.round(this.targets()[0].val) + (el.dataset.suffix || ""); }
         }, {}),
       });
     });
     gsap.fromTo(ref.current.children,
       { opacity: 0, y: 30 },
-      { opacity: 1, y: 0, stagger: 0.1, duration: 0.7, ease: "power3.out",
-        scrollTrigger: { trigger: ref.current, start: "top 85%" } }
+      {
+        opacity: 1, y: 0, stagger: 0.1, duration: 0.7, ease: "power3.out",
+        scrollTrigger: { trigger: ref.current, start: "top 85%" }
+      }
     );
   }, []);
 
@@ -213,8 +224,10 @@ function Projects() {
     cards.forEach((card, i) => {
       gsap.fromTo(card,
         { opacity: 0, y: 50 },
-        { opacity: 1, y: 0, duration: 0.7, ease: "power3.out", delay: (i % 3) * 0.1,
-          scrollTrigger: { trigger: card, start: "top 88%" } }
+        {
+          opacity: 1, y: 0, duration: 0.7, ease: "power3.out", delay: (i % 3) * 0.1,
+          scrollTrigger: { trigger: card, start: "top 88%" }
+        }
       );
 
       card.addEventListener("mousemove", (e) => {
@@ -239,10 +252,15 @@ function Projects() {
       <div ref={ref} className="proj-grid">
         {PROJECTS.map((p) => (
           <article key={p.title} className="proj-card">
-            <div className="proj-thumb" style={{ backgroundImage: `url(${p.image})` }}>
+            <div
+              className={`proj-thumb ${p.image ? "" : "proj-thumb-fallback"}`}
+              style={p.image ? { backgroundImage: `url(${p.image})` } : undefined}
+            >
+              {!p.image && <span className="proj-monogram">{p.title[0]}</span>}
               <div className="proj-overlay">
                 <div className="proj-links">
                   {p.live && <a href={p.live} target="_blank" rel="noreferrer" className="proj-link">Live ↗</a>}
+                  {!p.live && p.code && <a href={p.code} target="_blank" rel="noreferrer" className="proj-link">Code ↗</a>}
                 </div>
               </div>
             </div>
@@ -263,7 +281,7 @@ function Projects() {
         rel="noreferrer"
       >
         <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/>
+          <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z" />
         </svg>
         See all my projects on GitHub →
       </a>
@@ -277,8 +295,10 @@ function Skills() {
   useEffect(() => {
     gsap.fromTo(ref.current.querySelectorAll(".skill-pill"),
       { opacity: 0, scale: 0.8 },
-      { opacity: 1, scale: 1, stagger: 0.05, duration: 0.4, ease: "back.out(1.7)",
-        scrollTrigger: { trigger: ref.current, start: "top 85%" } }
+      {
+        opacity: 1, scale: 1, stagger: 0.05, duration: 0.4, ease: "back.out(1.7)",
+        scrollTrigger: { trigger: ref.current, start: "top 85%" }
+      }
     );
   }, []);
 
@@ -303,8 +323,10 @@ function About() {
   useEffect(() => {
     gsap.fromTo(ref.current,
       { opacity: 0, y: 40 },
-      { opacity: 1, y: 0, duration: 0.8, ease: "power3.out",
-        scrollTrigger: { trigger: ref.current, start: "top 85%" } }
+      {
+        opacity: 1, y: 0, duration: 0.8, ease: "power3.out",
+        scrollTrigger: { trigger: ref.current, start: "top 85%" }
+      }
     );
   }, []);
 
@@ -355,8 +377,10 @@ function Contact() {
   useEffect(() => {
     gsap.fromTo(ref.current,
       { opacity: 0, y: 50, scale: 0.97 },
-      { opacity: 1, y: 0, scale: 1, duration: 0.9, ease: "power3.out",
-        scrollTrigger: { trigger: ref.current, start: "top 85%" } }
+      {
+        opacity: 1, y: 0, scale: 1, duration: 0.9, ease: "power3.out",
+        scrollTrigger: { trigger: ref.current, start: "top 85%" }
+      }
     );
   }, []);
 
