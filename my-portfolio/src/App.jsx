@@ -28,11 +28,11 @@ const PROJECTS = [
     description: "High-impact video editing agency site — scroll-stopping design built to convert viewers into paying clients.",
     tags: ["React", "Vercel", "Web Design"],
     live: "https://cutedge.vercel.app/",
-    image: "./images/project6.png",
+    image: "./images/cutedge.webp",
   },
   {
     title: "Chefz Hub",
-    studio: "Product",
+    studio: "Client demo",
     description: "Click & collect platform connecting independent kitchens to one shared collection point — browse, order ahead, and skip the queue.",
     tags: ["React", "Web App", "Food"],
     live: "https://chefz-sandy.vercel.app/",
