@@ -8,70 +8,65 @@ gsap.registerPlugin(ScrollTrigger);
 const PROJECTS = [
   {
     title: "Cardivity",
-    description: "AI card game creator — generates rules, visuals, and print-ready decks in minutes for classrooms and events.",
+    studio: "Tech Creative",
+    description: "AI card game creator — generates rules, visuals, and print-ready decks in minutes for classrooms, training, and events.",
     tags: ["AI", "Web App", "SaaS"],
     live: "https://www.cardivity.com/",
     image: "./images/project1.png",
   },
   {
+    title: "Money Map Plus",
+    studio: "Tech Creative",
+    description: "Save and plan privately with friends or family — encrypted sharing of selected pots, shared goals, and in-app subscriptions.",
+    tags: ["Kotlin", "Swift", "Encryption"],
+    live: "https://www.tech-creative.co.uk/money-map-plus",
+  },
+  {
+    title: "Money Map Lite",
+    studio: "Tech Creative",
+    description: "Calm savings tracker for Android & iOS — private, on-device storage, zero accounts, zero stress.",
+    tags: ["Android", "iOS", "Finance"],
+    live: "https://www.tech-creative.co.uk/money-map-lite",
+    image: "./images/project5.png",
+  },
+  {
+    title: "Aulwav",
+    studio: "Tech Creative",
+    status: "Coming soon",
+    description: "Audio recording app for songwriters and music creators — recording, plugins, a sound library, and a sound board.",
+    tags: ["iOS", "Audio", "Mobile"],
+    live: "https://www.tech-creative.co.uk/aulwav",
+  },
+  {
     title: "CutEdge Agency",
+    studio: "Client work",
     description: "High-impact video editing agency site — scroll-stopping design built to convert viewers into paying clients.",
     tags: ["React", "Vercel", "Web Design"],
     live: "https://cutedge.vercel.app/",
     image: "./images/project6.png",
   },
   {
-    title: "Money Map Lite",
-    description: "Calm savings tracker Android app — private, on-device storage, zero accounts, zero stress.",
-    tags: ["Android", "Finance", "Mobile"],
-    live: "https://www.tech-creative.co.uk/money-map-lite",
-    image: "./images/project5.png",
-  },
-  {
     title: "Chefz Hub",
+    studio: "Product",
     description: "Click & collect platform connecting independent kitchens to one shared collection point — browse, order ahead, and skip the queue.",
     tags: ["React", "Web App", "Food"],
     live: "https://chefz-sandy.vercel.app/",
     code: "https://github.com/HarryYin03/chefz",
     image: "./images/project7.png",
   },
-  {
-    title: "Movie Card",
-    description: "Dynamic React app fetching and rendering live movie data with a clean, reusable component architecture.",
-    tags: ["React", "API", "JavaScript"],
-    live: "https://movie-card-x6c2.vercel.app/",
-    code: "https://github.com/HarryYin03/Movie-card",
-    image: "./images/project4.png",
-  },
-  {
-    title: "Shopping Cart",
-    description: "React e-commerce cart with dynamic item management, quantity controls, and real-time totals.",
-    tags: ["React", "JavaScript", "CSS"],
-    live: "https://shopping-cart-flame-delta.vercel.app/",
-    code: "https://github.com/HarryYin03/Shopping-cart",
-    image: "./images/project3.png",
-  },
-  {
-    title: "GSAP Playground",
-    description: "Scroll-triggered animations and cinematic transitions showcasing advanced GSAP techniques.",
-    tags: ["JavaScript", "GSAP", "Animation"],
-    live: "https://gsap-first-project.vercel.app/",
-    code: "https://github.com/HarryYin03/GSAP-First-project",
-    image: "./images/project2.png",
-  },
 ];
 
 const STATS = [
   { value: 2, suffix: "+", label: "Years Building" },
-  { value: 100, suffix: "%", label: "On-Time Delivery" },
-  { value: 3, label: "Live Deployed Sites" },
+  { value: 5, label: "Products Shipped" },
+  { value: 3, label: "Platforms — Web, Android, iOS" },
   { value: 24, suffix: "h", label: "Avg. Response Time" },
 ];
 
 const SKILLS = [
-  "React", "JavaScript", "TypeScript", "HTML & CSS",
-  "GSAP", "Framer Motion", "Tailwind CSS", "Figma",
-  "Node.js", "REST APIs", "Git", "Vite",
+  "React", "TypeScript", "JavaScript", "Kotlin",
+  "Swift", "Android", "Tailwind CSS", "GSAP",
+  "Node.js", "REST APIs", "Figma", "Git",
 ];
 
 /* ─── Components ───────────────────────────────── */
@@ -155,12 +150,12 @@ function Hero() {
         </div>
         <h1 ref={headRef}>
           <span className="line">I design &amp; build</span>
-          <span className="line grad">web experiences</span>
-          <span className="line">that convert.</span>
+          <span className="line grad">real products</span>
+          <span className="line">people use.</span>
         </h1>
         <p ref={subRef} className="hero-sub">
-          Frontend developer &amp; UI designer based in the UK. I craft fast, beautiful products
-          that clients love — from SaaS dashboards to agency sites.
+          Product developer &amp; UI designer based in the UK, building apps with Tech Creative —
+          from AI-powered SaaS to private finance apps on Android &amp; iOS.
         </p>
         <div ref={ctaRef} className="hero-cta">
           <a className="btn-primary" href="#projects">See my work ↓</a>
@@ -246,8 +241,8 @@ function Projects() {
     <section id="projects" className="section">
       <div className="section-head">
         <p className="section-label">Selected Work</p>
-        <h2>My best recent work.</h2>
-        <p className="section-sub">A handful of highlights — I have a lot more on GitHub.</p>
+        <h2>Shipped, live &amp; in the wild.</h2>
+        <p className="section-sub">Real products with real users — mostly built with Tech Creative, a UK digital product studio.</p>
       </div>
       <div ref={ref} className="proj-grid">
         {PROJECTS.map((p) => (
@@ -268,6 +263,10 @@ function Projects() {
               <div className="proj-tags">
                 {p.tags.map((t) => <span key={t} className="proj-tag">{t}</span>)}
               </div>
+              <p className="proj-studio">
+                {p.studio}
+                {p.status && <span className="proj-status">{p.status}</span>}
+              </p>
               <h3>{p.title}</h3>
               <p>{p.description}</p>
             </div>
@@ -339,13 +338,14 @@ function About() {
       <div ref={ref} className="about-grid">
         <div className="about-text">
           <p>
-            I'm a frontend developer &amp; UI designer who genuinely cares about making things look
-            and feel exceptional. I've shipped real products — a published Android app, a live SaaS
-            platform, and a commercial agency site — not just side projects.
+            I'm a product developer &amp; UI designer who genuinely cares about making things look
+            and feel exceptional. Most of my work is with Tech Creative, a UK digital product studio,
+            where I've shipped Cardivity (an AI card game SaaS) and the Money Map savings apps on
+            Google Play and the App Store.
           </p>
           <p>
-            I'm comfortable across the full frontend stack: component architecture, animation,
-            API integration, and responsive design. I work fast, communicate clearly, and always
+            I work across web and mobile: React front ends, native Android (Kotlin) and iOS (Swift),
+            subscriptions and billing, encrypted sharing, and responsive design. I work fast, communicate clearly, and always
             push for the last 10% of polish that makes users notice.
           </p>
           <div className="about-cta">
@@ -360,7 +360,7 @@ function About() {
           <div className="about-info">
             <div className="info-row"><span>Based in</span><strong>United Kingdom</strong></div>
             <div className="info-row"><span>Availability</span><strong className="avail">Open to work ✓</strong></div>
-            <div className="info-row"><span>Focus</span><strong>Frontend · UI Design</strong></div>
+            <div className="info-row"><span>Focus</span><strong>Web · Mobile · UI Design</strong></div>
             <div className="info-row"><span>LinkedIn</span>
               <a href="https://www.linkedin.com/in/thuya-hlaing-5308782a5" target="_blank" rel="noreferrer">Profile ↗</a>
             </div>
