@@ -15,27 +15,12 @@ const PROJECTS = [
     image: "./images/project1.png",
   },
   {
-    title: "Money Map Plus",
+    title: "Money Map",
     studio: "Tech Creative",
-    description: "Save and plan privately with friends or family — encrypted sharing of selected pots, shared goals, and in-app subscriptions.",
-    tags: ["Kotlin", "Swift", "Encryption"],
-    live: "https://www.tech-creative.co.uk/money-map-plus",
-  },
-  {
-    title: "Money Map Lite",
-    studio: "Tech Creative",
-    description: "Calm savings tracker for Android & iOS — private, on-device storage, zero accounts, zero stress.",
-    tags: ["Android", "iOS", "Finance"],
-    live: "https://www.tech-creative.co.uk/money-map-lite",
+    description: "Private savings apps for Android — Lite keeps everything on-device with no accounts; Plus adds encrypted sharing of pots and goals with friends or family.",
+    tags: ["Kotlin", "Android", "Finance"],
+    live: "https://www.tech-creative.co.uk/money-map",
     image: "./images/project5.png",
-  },
-  {
-    title: "Aulwav",
-    studio: "Tech Creative",
-    status: "Coming soon",
-    description: "Audio recording app for songwriters and music creators — recording, plugins, a sound library, and a sound board.",
-    tags: ["iOS", "Audio", "Mobile"],
-    live: "https://www.tech-creative.co.uk/aulwav",
   },
   {
     title: "CutEdge Agency",
@@ -58,14 +43,14 @@ const PROJECTS = [
 
 const STATS = [
   { value: 2, suffix: "+", label: "Years Building" },
-  { value: 5, label: "Products Shipped" },
-  { value: 3, label: "Platforms — Web, Android, iOS" },
+  { value: 4, label: "Products Shipped" },
+  { value: 2, label: "Platforms — Web & Android" },
   { value: 24, suffix: "h", label: "Avg. Response Time" },
 ];
 
 const SKILLS = [
   "React", "TypeScript", "JavaScript", "Kotlin",
-  "Swift", "Android", "Tailwind CSS", "GSAP",
+  "Android", "Tailwind CSS", "Framer Motion", "GSAP",
   "Node.js", "REST APIs", "Figma", "Git",
 ];
 
@@ -155,7 +140,7 @@ function Hero() {
         </h1>
         <p ref={subRef} className="hero-sub">
           Product developer &amp; UI designer based in the UK, building apps with Tech Creative —
-          from AI-powered SaaS to private finance apps on Android &amp; iOS.
+          from AI-powered SaaS to private finance apps on Android.
         </p>
         <div ref={ctaRef} className="hero-cta">
           <a className="btn-primary" href="#projects">See my work ↓</a>
@@ -341,10 +326,10 @@ function About() {
             I'm a product developer &amp; UI designer who genuinely cares about making things look
             and feel exceptional. Most of my work is with Tech Creative, a UK digital product studio,
             where I've shipped Cardivity (an AI card game SaaS) and the Money Map savings apps on
-            Google Play and the App Store.
+            Google Play.
           </p>
           <p>
-            I work across web and mobile: React front ends, native Android (Kotlin) and iOS (Swift),
+            I work across web and mobile: React front ends, native Android in Kotlin,
             subscriptions and billing, encrypted sharing, and responsive design. I work fast, communicate clearly, and always
             push for the last 10% of polish that makes users notice.
           </p>
