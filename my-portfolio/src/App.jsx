@@ -45,7 +45,7 @@ const STATS = [
   { value: 2, suffix: "+", label: "Years Building" },
   { value: 4, label: "Products Shipped" },
   { value: 2, label: "Platforms — Web & Android" },
-  { value: 24, suffix: "h", label: "Avg. Response Time" },
+  { value: 3, label: "Languages Spoken" },
 ];
 
 const SKILLS = [
