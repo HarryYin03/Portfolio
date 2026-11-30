@@ -151,7 +151,7 @@ function Hero() {
       <div className="hero-avatar-wrap">
         <div className="avatar-ring" />
         <div className="avatar">
-          <img src="./images/avatar.jpg" alt="Thu Ya Hlaing" />
+          <img src="./images/avatar.jpg" alt="Thuya Hlaing" />
         </div>
       </div>
     </section>
@@ -340,7 +340,7 @@ function About() {
         </div>
         <div className="about-card">
           <div className="about-avatar">
-            <img src="./images/avatar.jpg" alt="Thu Ya Hlaing" />
+            <img src="./images/avatar.jpg" alt="Thuya Hlaing" />
           </div>
           <div className="about-info">
             <div className="info-row"><span>Based in</span><strong>United Kingdom</strong></div>
@@ -402,7 +402,7 @@ export default function App() {
         <Contact />
       </main>
       <footer className="footer">
-        <p>© {new Date().getFullYear()} Thu Ya Hlaing · Designed &amp; built by me</p>
+        <p>© {new Date().getFullYear()} Thuya Hlaing · Designed &amp; built by me</p>
         <div className="footer-links">
           <a href="https://github.com/HarryYin03" target="_blank" rel="noreferrer">GitHub</a>
           <a href="https://www.linkedin.com/in/thuya-hlaing-5308782a5" target="_blank" rel="noreferrer">LinkedIn</a>
